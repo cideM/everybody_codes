@@ -10,14 +10,16 @@
     };
   };
 
-  outputs = {
-    self,
-    nixpkgs,
-    flake-utils,
-    spork,
-  }:
+  outputs =
+    {
+      self,
+      nixpkgs,
+      flake-utils,
+      spork,
+    }:
     flake-utils.lib.eachDefaultSystem (
-      system: let
+      system:
+      let
         pkgs = import nixpkgs {
           inherit system;
         };
@@ -29,7 +31,7 @@
           pname = "spork";
           version = spork.shortRev or "dirty";
           src = spork;
-          nativeBuildInputs = [pkgs.janet];
+          nativeBuildInputs = [ pkgs.janet ];
           dontConfigure = true;
 
           buildPhase = ''
@@ -60,10 +62,14 @@
         # lives in ./paste-url.sh; this wrapper pins its dependencies to nixpkgs.
         pasteUrl = pkgs.writeShellApplication {
           name = "paste-url";
-          runtimeInputs = [pkgs.xz pkgs.coreutils];
+          runtimeInputs = [
+            pkgs.xz
+            pkgs.coreutils
+          ];
           text = builtins.readFile ./paste-url.sh;
         };
-      in {
+      in
+      {
         packages.spork = sporkPkg;
         packages.paste-url = pasteUrl;
 
@@ -73,7 +79,11 @@
             coreutils
             janet
             jpm
+            lua-language-server
+            stylua
+            nixfmt
             jq
+            graphviz
             pasteUrl
             sporkPkg
             tokei

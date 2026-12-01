@@ -1,10 +1,7 @@
 # Usage: paste-url <file>
 #
 # Prints a https://topaz.github.io/paste/ link for <file>, copies it to the
-# clipboard and opens it in the browser. The site has no backend: it reads
-# LZMA-compressed, base64-encoded text straight from the URL fragment, so
-# nothing is uploaded anywhere. Wrapped by flake.nix, which supplies xz and
-# coreutils (base64, tr).
+# clipboard and opens it in the browser.
 
 if [ "$#" -ne 1 ]; then
   echo "usage: paste-url <file>" >&2
